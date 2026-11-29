@@ -10,3 +10,9 @@ data/
 .env.*
 !.env.example
 tmp/
+.dsh/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.tsbuildinfo

@@ -4,7 +4,7 @@
 
 下面的示例约定：
 
-- 项目目录：`/opt/chat-demo`
+- 项目目录：`/root/deepseek-chatweb`
 - 端口：`8090`
 - 运行用户：先用 `root` 跑通，再按文末建议换成普通用户
 
@@ -15,7 +15,7 @@
 后端运行时**不依赖 node_modules**，只需要 Node.js 18.17+。如果项目里的 `dist/index.html` 存在，可以直接：
 
 ```sh
-cd /opt/chat-demo
+cd /root/deepseek-chatweb
 node server/index.mjs
 ```
 
@@ -35,7 +35,7 @@ ss -lntp | grep -E ':80|:443|:8090'
 如果项目是从 Windows 直接拷贝到服务器的，**先删掉服务器上的 `node_modules`**（Windows 上装的依赖不能用在 Linux），再重新安装：
 
 ```sh
-cd /opt/chat-demo
+cd /root/deepseek-chatweb
 rm -rf node_modules
 ```
 
@@ -73,7 +73,7 @@ pnpm config set registry https://registry.npmmirror.com
 ## 2. 安装依赖并构建前端
 
 ```sh
-cd /opt/chat-demo
+cd /root/deepseek-chatweb
 pnpm install --frozen-lockfile
 pnpm build
 ```
@@ -94,7 +94,7 @@ sudo swapon /swapfile
 ## 3. 先在前台试跑
 
 ```sh
-cd /opt/chat-demo
+cd /root/deepseek-chatweb
 pnpm start
 ```
 
@@ -120,17 +120,17 @@ curl -s http://127.0.0.1:8090/api/status
 command -v node
 
 # 把示例复制到 systemd
-sudo cp /opt/chat-demo/deploy/chat-demo.service /etc/systemd/system/chat-demo.service
+sudo cp /root/deepseek-chatweb/deploy/chat-demo.service /etc/systemd/system/chat-demo.service
 sudo nano /etc/systemd/system/chat-demo.service
 ```
 
-示例文件默认假设项目在 `/opt/chat-demo`、用 `root` 运行。**如果路径或用户不同，改这几处**：`WorkingDirectory`、`ExecStart` 里的 node 路径、`DATA_DIR`、`User`/`Group`。
+示例文件默认假设项目在 `/root/deepseek-chatweb`、用 `root` 运行。**如果路径或用户不同，改这几处**：`WorkingDirectory`、`ExecStart` 里的 node 路径、`DATA_DIR`、`User`/`Group`。
 
 也可以不手工改，在项目目录里用下面的命令按当前路径自动生成（会同时替换 node 路径）：
 
 ```sh
-cd /opt/chat-demo
-sed -e "s#/opt/chat-demo#$(pwd)#g" \
+cd /root/deepseek-chatweb
+sed -e "s#/root/deepseek-chatweb#$(pwd)#g" \
     -e "s#/usr/bin/node#$(command -v node)#g" \
     deploy/chat-demo.service | sudo tee /etc/systemd/system/chat-demo.service >/dev/null
 sudo nano /etc/systemd/system/chat-demo.service   # 再确认一下 User 等配置
@@ -158,7 +158,7 @@ sudo systemctl stop chat-demo
 如果改用普通用户（例如 `www-data`），先把项目和数据目录的属主改掉，否则保存会话会失败：
 
 ```sh
-sudo chown -R www-data:www-data /opt/chat-demo
+sudo chown -R www-data:www-data /root/deepseek-chatweb
 sudo nano /etc/systemd/system/chat-demo.service   # User=www-data、Group=www-data
 sudo systemctl daemon-reload
 sudo systemctl restart chat-demo
@@ -167,7 +167,7 @@ sudo systemctl restart chat-demo
 临时用 `nohup` 也可以，但服务器重启后不会自动拉起，不推荐长期使用：
 
 ```sh
-cd /opt/chat-demo
+cd /root/deepseek-chatweb
 nohup pnpm start > chat-demo.log 2>&1 &
 ```
 
@@ -183,7 +183,7 @@ nohup pnpm start > chat-demo.log 2>&1 &
 
 ```sh
 sudo apt-get install -y nginx
-sudo cp /opt/chat-demo/deploy/nginx.conf.example /etc/nginx/conf.d/chat-demo.conf
+sudo cp /root/deepseek-chatweb/deploy/nginx.conf.example /etc/nginx/conf.d/chat-demo.conf
 sudo nano /etc/nginx/conf.d/chat-demo.conf    # 把 example.com 换成你的域名
 sudo nginx -t
 sudo systemctl reload nginx
@@ -229,16 +229,16 @@ data/staging/          历史导入临时区
 
 ```sh
 sudo systemctl stop chat-demo
-sudo tar czf ~/chat-demo-data-$(date +%F).tar.gz -C /opt/chat-demo data
+sudo tar czf ~/chat-demo-data-$(date +%F).tar.gz -C /root/deepseek-chatweb data
 sudo systemctl start chat-demo
 ```
 
-恢复时把 `data/` 解压回 `/opt/chat-demo/`，注意属主与运行用户一致。
+恢复时把 `data/` 解压回 `/root/deepseek-chatweb/`，注意属主与运行用户一致。
 
 **升级**：覆盖代码时不要覆盖 `data/`，然后：
 
 ```sh
-cd /opt/chat-demo
+cd /root/deepseek-chatweb
 pnpm install --frozen-lockfile
 pnpm build
 sudo systemctl restart chat-demo

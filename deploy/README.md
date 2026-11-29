@@ -5,7 +5,7 @@
 最简流程：
 
 ```sh
-cd /opt/chat-demo
+cd /root/deepseek-chatweb
 pnpm install --frozen-lockfile
 pnpm build
 sudo cp deploy/chat-demo.service /etc/systemd/system/chat-demo.service
