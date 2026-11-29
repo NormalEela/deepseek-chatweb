@@ -43,6 +43,11 @@
   display: none;
   flex-shrink: 0;
   margin-left: 4px;
+
+  /* 菜单打开时按钮要一直可见：它一隐藏，浮层就失去了定位基准 */
+  &.actionOpen {
+    display: flex;
+  }
 }
 
 .renameInput {
