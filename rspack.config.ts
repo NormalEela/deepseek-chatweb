@@ -79,8 +79,15 @@ export const createConfig = ({ devServer }: ConfigOptions = {}): Configuration =
       meta: { 'application-version': version },
     }),
     new rspack.CopyRspackPlugin({
-      patterns: [{ from: path.resolve(root, 'LICENSE'), to: 'LICENSE', toType: 'file' }],
+      patterns: [
+        { from: path.resolve(root, 'LICENSE'), to: 'LICENSE', toType: 'file' },
+        // public/ 下的 PWA 资源（manifest、Service Worker、图标）原样复制到 dist 根目录；
+        // minimized 标记告诉 rspack 这些文件不需要再压缩，Service Worker 保持可读源码
+        { from: path.resolve(root, 'public'), to: '.', info: { minimized: true } },
+      ],
     }),
+    // 让前端代码能区分开发与生产构建（Service Worker 只在生产注册）
+    new rspack.DefinePlugin({ __DEV__: JSON.stringify(dev) }),
   ],
   performance: { hints: false },
   devServer: {

@@ -92,6 +92,12 @@ export const zh = {
   settingsLocationProvince: '请选择省份/地区',
   settingsLocationCity: '请选择市',
   settingsLocationRegion: '请选择国家或地区',
+  settingsInstallApp: '安装到桌面',
+  settingsInstallAppDescription:
+    '安装后从桌面图标启动，独立窗口运行，不显示地址栏和浏览器工具栏。',
+  settingsInstallAction: '安装',
+  settingsInstallAppManual:
+    '请在浏览器菜单中选择「安装应用」或「添加到主屏幕」；iPhone 用分享菜单里的「添加到主屏幕」。',
   settingDialogAsideGeneralOptionLabel: '通用设置',
   settingDialogAsideDataOptionLabel: '数据管理',
   avatarMenuSettingsDialogThemeItemLabel: '主题',

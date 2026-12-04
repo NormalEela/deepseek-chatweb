@@ -97,6 +97,12 @@ export const en = {
   settingsLocationProvince: 'Select province/region',
   settingsLocationCity: 'Select city',
   settingsLocationRegion: 'Select country or region',
+  settingsInstallApp: 'Install app',
+  settingsInstallAppDescription:
+    'Launch from a desktop icon in its own window, without the address bar or browser tabs.',
+  settingsInstallAction: 'Install',
+  settingsInstallAppManual:
+    'Use the browser menu and choose "Install app" or "Add to Home Screen". On iPhone, use the Share menu.',
   settingDialogAsideGeneralOptionLabel: 'General',
   settingDialogAsideDataOptionLabel: 'Data',
   avatarMenuSettingsDialogThemeItemLabel: 'Theme',

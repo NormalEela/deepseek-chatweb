@@ -4,7 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="data:," />
+    <meta name="description" content="基于 DeepSeek API 的自托管聊天应用" />
+    <!-- 安装为桌面 / 主屏应用：manifest 决定名称、图标与独立窗口形态 -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icons/favicon-64.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!-- iOS 只有带这些 meta 才会以独立窗口打开，而不是在 Safari 标签页里 -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="DeepSeek Chat" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>DeepSeek Chat</title>
   </head>
   <body>

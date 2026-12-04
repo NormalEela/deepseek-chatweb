@@ -1,3 +1,6 @@
+/** 构建时注入：开发模式为 true（见 rspack.config.ts 的 DefinePlugin） */
+declare const __DEV__: boolean
+
 declare module '*.module.css' {
   const classes: Record<string, string>
   export default classes

@@ -205,6 +205,8 @@ sudo certbot --nginx -d 你的域名
 
 **流式回答必须关闭 nginx 缓冲**，示例里已经写了 `proxy_buffering off; proxy_read_timeout 3600s; client_max_body_size 100m;`，不要删。
 
+配好 HTTPS 之后就能「装成应用」了：浏览器打开页面 → 设置 → 通用设置 → 安装到桌面，之后从桌面图标启动，独立窗口、没有地址栏和标签页。PWA 安装要求 HTTPS（`localhost` 除外），只用 `http://IP:8090` 访问时浏览器不会提供安装。
+
 ## 6. 第一次使用
 
 1. 打开页面，设置弹窗会自动出现；
@@ -267,6 +269,7 @@ curl -s http://127.0.0.1:8090/api/status
 | 上传大附件失败                       | nginx `client_max_body_size`；云 WAF 也可能有限制                        |
 | 保存失败 / data 目录没权限           | 运行用户与 `data/` 属主不一致，`chown -R` 后重启                         |
 | 手机打不开语音输入                   | 麦克风需要 HTTPS（或 localhost）                                         |
+| 设置里「安装到桌面」按钮是灰的       | 非 HTTPS 或浏览器不支持该入口；用域名 + HTTPS 打开，或从浏览器菜单安装   |
 
 ## 9. 安全提醒
 

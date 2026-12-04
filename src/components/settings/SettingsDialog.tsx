@@ -18,6 +18,7 @@ import {
 import { useIsMobile } from '../../app/viewport.js'
 import { useChatStore } from '../../services/chat/store.js'
 import { regionCodes, getRegionName, provinces } from '../../services/location.js'
+import { promptInstall, useInstallState } from '../../services/pwa.js'
 import {
   isChineseBrowser,
   setLocale,
@@ -100,6 +101,7 @@ const SettingsContent = () => {
               <LocaleSetting />
               <TtsVoiceSetting />
               <LocationSetting />
+              <InstallSetting />
             </>
           ) : (
             <>
@@ -264,6 +266,38 @@ const LocationSetting = () => {
             />
           )}
         </div>
+      }
+    />
+  )
+}
+
+/**
+ * 「安装到桌面」：装着 PWA，从桌面图标启动、独立窗口、没有地址栏。
+ * 已安装时不显示；浏览器不允许安装（iOS Safari、旧浏览器、非 HTTPS）时给出菜单提示。
+ */
+const InstallSetting = () => {
+  const t = useTranslate()
+  const { canInstall, installed } = useInstallState()
+  if (installed) {
+    return null
+  }
+  return (
+    <SettingCell
+      label={t('settingsInstallApp')}
+      description={
+        canInstall ? t('settingsInstallAppDescription') : t('settingsInstallAppManual')
+      }
+      status={null}
+      action={
+        <Button
+          variant="outlined"
+          size="m"
+          className={styles.cellButton}
+          disabled={!canInstall}
+          onClick={() => void promptInstall()}
+        >
+          {t('settingsInstallAction')}
+        </Button>
       }
     />
   )
